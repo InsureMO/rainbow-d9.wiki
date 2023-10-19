@@ -7,6 +7,46 @@ Welcome to the rainbow-d9 wiki!
 - [d9-n2](https://github.com/InsureMO/rainbow-d9/blob/main/d9-n2/README.md): the widget library,
 - [d9-n3](https://github.com/InsureMO/rainbow-d9/blob/main/d9-n3/README.md): the Markdown parsing library.
 
+# Release and Branch
+
+- When a version released, 
+  - Create a release command tag on any branch, command tag syntax should be one of follows:
+    - `x.y.z-alpha`, `x.y.z-alpha.n`: Alpha version, alpha tag in NPM,
+    - `x.y.z-beta`, `x.y.z-beta.n`: Beta version, beta tag in NPM,
+    - `x.y.z-canary`, `x.y.z-canary.n`: Canary version, canary tag in NPM,
+    - `x.y.z-nightly`, `x.y.z-nightly.n`: Nightly build version, nightly tag in NPM,
+    - `x.y.z`: GA version, latest in NPM,
+    - `n` should start from `1`, and follows semantic rule on major/minor/patch version of NPM,
+  - Corresponding release branch `release/{tag}/{version}` will be created, 
+    - Tag could be one of: 
+      - `alpha`, `beta`, `canary`, `nightly`, 
+      - Not specified in release command tag, equals `ga`, equals to latest of NPM.
+    - Version semantic as `major.minor`,
+  - A release version tag will be created,
+- When a patch needs to be applied, a new branch should be created based on corresponding release branch, for example,
+  - The last version of `1.3` series is `1.3.1`, then there should be a branch which is `release/ga/1.3`,
+  - Create patch branch based on branch `release/ga/1.3`, assume the name is `patch-1.3`,
+  - Fix the issue and test it,
+  - Add a new tag `r-1.3.2` onto `patch-1.3`,
+  - Release CI will do the following, 
+    - Align version to `1.3.2`,
+    - Merge all changes to branch `release/ga/1.3`,
+    - Publish to NPM,
+    - Create Github Release Version,
+    - Create release version tag.
+  > Manually merge `release/ga/1.3` to `main`, it can be done anytime after `1.3.2` released. However, it is recommended that it should be happened before next patch version on `1.3` or any other major/minor version released.
+- When a major/minor needs to be applied, a new branch should be created based on corresponding release branch, for example,
+  - The last version of `1.3`,
+  - Create feature branch based on branch `main`, assume the name is `feature-a`,
+  - Finish the feature and test it,
+  - Add a new tag `r-1.4.0` onto `feature-a`,
+  - Release CI will do the following, 
+    - Align version to `1.4.0`,
+    - Create branch `release/ga/1.4`, merge all changes to it,
+    - Publish to NPM,
+    - Create Github Release Version,
+    - Create release version tag.
+  > Manually merge `release/ga/1.4` to `main`, it can be done anytime after `1.4.1` released. However, it is recommended that it should be happened before next patch version on `1.4` or any other major/minor version released.
 
 # Actions Flow
 
