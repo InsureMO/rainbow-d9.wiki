@@ -47,6 +47,9 @@ Welcome to the rainbow-d9 wiki!
     - Create Github Release Version,
     - Create release version tag.
   > Manually merge `release/ga/1.4` to `main`, it can be done anytime after `1.4.1` released. However, it is recommended that it should be happened before next patch version on `1.4` or any other major/minor version released.
+- Use alpha versions,
+    - Alpha version could be used to test when need to, with tag `r-1.3.2-alpha.x`, x starts from 1,
+    - If tested on alpha version, deploy the ga version based on alpha branch, which should be `release/alpha/1.3`, `release/alpha/1.4`, ....
 
 # Actions Flow
 
